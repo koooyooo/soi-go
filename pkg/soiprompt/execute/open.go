@@ -59,6 +59,10 @@ func (e *Executor) open(in string) error {
 		return err
 	}
 
+	if handled, err := opener.PrintURLIfRequested(os.Stdout, s.URI); handled {
+		return err
+	}
+
 	opn, ok := getOpener(runtime.GOOS)
 	if !ok {
 		return errors.New("unsupported os :" + runtime.GOOS)

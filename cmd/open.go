@@ -8,21 +8,21 @@ import (
 	"fmt"
 	"io"
 	"log"
-	"os"
 	"os/exec"
 	"runtime"
 	"strings"
 
+	"github.com/koooyooo/soi-go/pkg/opener"
 	"github.com/spf13/cobra"
 )
 
 // openCmd represents the open command
 var openCmd = &cobra.Command{
 	Use:   "open",
-	Short: "open input files",
-	Long:  `Opens the specified URI in Firefox browser. ts JSON input from stdin with a "uri" field.`,
+	Short: "Open a bookmark from JSON input",
+	Long:  `Read JSON with a "uri" field from stdin and open it in Firefox. Set SOI_PRINT_URL=1 to print the URL.`,
 	Run: func(cmd *cobra.Command, args []string) {
-		if err := open(); err != nil {
+		if err := open(cmd.InOrStdin(), cmd.OutOrStdout()); err != nil {
 			log.Fatalf("failed to open: %v", err)
 		}
 	},
@@ -36,15 +36,18 @@ type simpleSoiData struct {
 	URI string `json:"uri"`
 }
 
-// open reads JSON from stdin and opens the URI in Firefox
-func open() error {
-	b, err := io.ReadAll(os.Stdin)
+// open reads JSON from stdin and prints or opens the URI.
+func open(in io.Reader, out io.Writer) error {
+	b, err := io.ReadAll(in)
 	if err != nil {
 		return fmt.Errorf("fail in reading stdin: %w", err)
 	}
 	soi, err := loadSoi(b)
 	if err != nil {
 		return fmt.Errorf("fail in loading soi: %w", err)
+	}
+	if handled, err := opener.PrintURLIfRequested(out, soi.URI); handled {
+		return err
 	}
 	if err := openFirefox(soi); err != nil {
 		return fmt.Errorf("fail in opening browser: %w", err)

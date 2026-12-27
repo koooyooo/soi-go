@@ -10,5 +10,6 @@ RUN GOOS=linux go build -o soi soi.go
 
 FROM golang:alpine
 WORKDIR /
+ENV SOI_PRINT_URL=1
 COPY --from=build /go/src/github.com/koooyooo/soi-go/soi soi
 ENTRYPOINT ["./soi"]
