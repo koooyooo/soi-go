@@ -47,6 +47,10 @@ $ go install github.com/koooyooo/soi-go@latest
 
 For a local checkout, `make install` builds and installs `soi-go` into `$(go env GOPATH)/bin` (same destination as `go install`).
 
+#### Open bookmarks without a browser
+Set `SOI_PRINT_URL=1` to print the bookmark URL to standard output for both `soi> open` and `soi-go open`.
+The Docker image enables this by default. Pass `-e SOI_PRINT_URL=0` to `docker run` to launch a browser inside the container.
+
 ### Start
 ```bash
 ~$ soi-go

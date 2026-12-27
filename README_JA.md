@@ -49,6 +49,10 @@ $ go install github.com/koooyooo/soi-go@latest
 
 ローカルで開発する場合は `make install` でも同じ場所（`$(go env GOPATH)/bin`）に `soi-go` を配置します。
 
+#### ブラウザがない環境での閲覧
+`SOI_PRINT_URL=1` を設定すると、`soi> open` と `soi-go open` のどちらでもブックマークの URL を標準出力に表示します。
+Docker イメージではこの設定が既定で有効です。コンテナ内でブラウザを起動する場合は、`docker run` に `-e SOI_PRINT_URL=0` を指定してください。
+
 ### 起動
 `$ soi-go` と打ち込むと `soi>` 形式のプロンプトが立ち上がります
 
